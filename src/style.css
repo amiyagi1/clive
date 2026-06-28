@@ -1,0 +1,138 @@
+@import url('https://fonts.googleapis.com/css2?family=Bangers&family=Rajdhani:wght@300;400;500;600;700&family=Share+Tech+Mono&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    background-color: #050508;
+    color: #c8c8d0;
+    font-family: 'Rajdhani', sans-serif;
+    overflow-x: hidden;
+  }
+}
+
+@layer utilities {
+  .text-glow-purple {
+    text-shadow: 0 0 10px rgba(157,78,221,0.8), 0 0 30px rgba(157,78,221,0.5), 0 0 60px rgba(157,78,221,0.3);
+  }
+  .text-glow-blue {
+    text-shadow: 0 0 10px rgba(91,143,255,0.8), 0 0 30px rgba(91,143,255,0.5);
+  }
+  .text-glow-gold {
+    text-shadow: 0 0 10px rgba(255,215,0,0.8), 0 0 30px rgba(255,215,0,0.4);
+  }
+  .border-glow {
+    box-shadow: 0 0 15px rgba(157,78,221,0.5), inset 0 0 15px rgba(157,78,221,0.1);
+  }
+  .border-glow-arc {
+    box-shadow: 0 0 15px rgba(91,143,255,0.6), inset 0 0 15px rgba(91,143,255,0.1);
+  }
+  .bg-glass {
+    background: rgba(13, 11, 26, 0.7);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+  }
+  .parallax-layer {
+    will-change: transform;
+  }
+  .clip-slash {
+    clip-path: polygon(8px 0, 100% 0, calc(100% - 8px) 100%, 0 100%);
+  }
+}
+
+/* Star field */
+.stars-layer {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* Scan line effect */
+.scanlines::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(
+    0deg,
+    transparent,
+    transparent 2px,
+    rgba(0,0,0,0.08) 2px,
+    rgba(0,0,0,0.08) 4px
+  );
+  pointer-events: none;
+  z-index: 10;
+}
+
+/* Hero parallax */
+.hero-bg {
+  transform-style: preserve-3d;
+}
+
+/* Address copy field */
+.addr-field {
+  font-family: 'Share Tech Mono', monospace;
+  background: rgba(91,143,255,0.06);
+  border: 1px solid rgba(91,143,255,0.3);
+  color: #00D4FF;
+  transition: all 0.2s ease;
+}
+.addr-field:hover {
+  border-color: rgba(91,143,255,0.7);
+  box-shadow: 0 0 20px rgba(91,143,255,0.3);
+}
+
+/* Social links */
+.social-btn {
+  transition: all 0.25s ease;
+  position: relative;
+  overflow: hidden;
+}
+.social-btn::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, transparent 40%, rgba(255,255,255,0.1));
+  opacity: 0;
+  transition: opacity 0.25s;
+}
+.social-btn:hover::before { opacity: 1; }
+
+/* Energy bolt divider */
+.energy-divider {
+  height: 2px;
+  background: linear-gradient(90deg, transparent, #7B2FBE, #5B8FFF, #00D4FF, #5B8FFF, #7B2FBE, transparent);
+  position: relative;
+}
+.energy-divider::before {
+  content: '⚡';
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  font-size: 1.2rem;
+  background: #050508;
+  padding: 0 8px;
+  color: #FFD700;
+}
+
+/* Particle dots */
+@keyframes twinkle {
+  0%, 100% { opacity: 0.2; transform: scale(1); }
+  50% { opacity: 1; transform: scale(1.4); }
+}
+.star-dot {
+  position: absolute;
+  border-radius: 50%;
+  background: white;
+  animation: twinkle var(--dur, 3s) ease-in-out var(--delay, 0s) infinite;
+}
+
+/* Mobile nav */
+@media (max-width: 640px) {
+  .nav-addr { display: none; }
+}
